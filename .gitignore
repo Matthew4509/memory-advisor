@@ -1,0 +1,16 @@
+# Build output: the exe goes on the Releases page, not in the code
+bin/
+obj/
+
+# Private: audit notes, handoffs and usage (hold local paths and owner notes)
+AUDIT-*.md
+HANDOFF-*.md
+usage.json
+
+# Private: outputs from this PC (hold its hardware details)
+roast.txt
+test-report.txt
+plan-*.txt
+joke-plan.txt
+memory-report.txt
+*.png
