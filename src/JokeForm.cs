@@ -48,6 +48,11 @@ namespace MemoryAdvisor
         int gb, captionIx = -1;
 
         public bool Changed, WantAdvice, ScanDone;
+        // Preview (screenshots and demos): nothing is ever changed. No admin prompt, no registry write; Undo and Restart are off.
+        // UseGivenHardware shows the PC passed in (a sample) instead of reading this one again.
+        public bool Preview, UseGivenHardware;
+        Button undoBtn, restartBtn;
+        string Suffix => Preview ? " (preview: nothing is changed)" : "";
         public HardwareInfo Hw => hw;
         public PageFileState Pf => pf;
         public BenchResult LastBench;
@@ -140,8 +145,16 @@ namespace MemoryAdvisor
 
         void StartScan()
         {
+            Text += Suffix;
             // Really read the hardware again, then reveal it at a readable pace.
             var row = lvScan.Items.Add(new ListViewItem(new[] { "Reading hardware", "Checking..." }) { ForeColor = Color.DimGray });
+            if (UseGivenHardware)
+            {
+                row.SubItems[1].Text = "Sample PC";
+                row.ForeColor = SystemColors.WindowText;
+                BuildSteps(); stepIx = -1; NextStep(); scanTimer.Start();
+                return;
+            }
             Task.Run(() =>
             {
                 var h = HardwareInfo.Detect();
@@ -289,7 +302,7 @@ namespace MemoryAdvisor
             }
             verdictBody.Controls.Clear();
             AcceptButton = null;
-            Text = "Download More RAM";
+            Text = "Download More RAM" + Suffix;
 
             if (allowed.Count == 0)
             {
@@ -346,6 +359,7 @@ namespace MemoryAdvisor
         async void Go()
         {
             gb = int.Parse(cbGb.Text.Split(' ')[0]);
+            if (Preview) { plan = allowed[gb]; StartDownload(); return; }   // preview: show the download, change nothing
             // Audit P1-4: plan again from the setting as it is right now, so a change made elsewhere isn't written over.
             // The window is disabled while reading, so a double click or a close can't start a second change.
             Enabled = false;
@@ -398,8 +412,8 @@ namespace MemoryAdvisor
             revealBar = Ui.ButtonBar(out var buttons);
             var close = Ui.Std("Close"); close.Click += (s, e) => Close();
             var advice = Ui.Std("Show real upgrade advice"); advice.Click += (s, e) => { WantAdvice = true; Close(); };
-            var undo = Ui.Std("Undo the download"); undo.Click += (s, e) => Undo(undo);
-            var restart = Ui.Std("Restart now"); restart.Click += (s, e) => RestartNow();
+            var undo = undoBtn = Ui.Std("Undo the download"); undo.Click += (s, e) => Undo(undo);
+            var restart = restartBtn = Ui.Std("Restart now"); restart.Click += (s, e) => RestartNow();
             buttons.Controls.AddRange(new Control[] { close, advice, undo, restart });
             Controls.Add(revealBar);
         }
@@ -455,6 +469,7 @@ namespace MemoryAdvisor
 
         void ShowReveal()
         {
+            undoBtn.Enabled = restartBtn.Enabled = !Preview;
             rtb.Clear();
             var b = LastBench;
             Add("Download and install complete!\n", false, 15f, Ui.HeadingBlue);
@@ -487,7 +502,7 @@ namespace MemoryAdvisor
             if (item != null) Add($"Shopping list: {item.Qty} x {item.What}.\n");
             var roast = Roaster.Roast(hw, pf, adv).Lines.Find(l => !l.Compliment);
             if (roast != null) { Add("\nOne more thing: ", true); Add(roast.Joke + " (Tools > Roast my PC for the full roast.)\n"); }
-            Add("\nTo undo: the button below, Tools > Restore previous page file setting, or Windows' own Virtual memory settings. Nothing changes until you restart.\n", false, 9f, Color.DimGray);
+            Add("\nTo undo: the button below, Tools > Restore original page file setting, or Windows' own Virtual memory settings. Nothing changes until you restart.\n", false, 9f, Color.DimGray);
             rtb.SelectionStart = 0;
         }
 

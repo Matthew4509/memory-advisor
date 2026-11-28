@@ -246,7 +246,9 @@ namespace MemoryAdvisor
             }
         }
 
-        static int FloorPow2(long v) { int p = 1; while (p * 2L <= v) p *= 2; return p; }
+        // Largest stick size actually sold that fits (includes 12, 24 and 48 GB, not just powers of two).
+        static readonly int[] StickSizes = { 1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 };
+        static int FloorPow2(long v) { int best = 1; foreach (var s in StickSizes) if (s <= v) best = s; return best; }
 
         static string SsdSize(long usedBytes)
         {

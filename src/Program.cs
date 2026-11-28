@@ -50,6 +50,17 @@ namespace MemoryAdvisor
                             Application.Run(new JokeForm(hw, pf, Advisor.Build(hw, pf)));
                             return 0;
                         }
+                    case "--preview-assess":
+                        {
+                            // Preview for screenshots and demos: the Analyse window, where Download never changes anything.
+                            // With a number, it shows that sample PC (0-3) instead of this one.
+                            Application.EnableVisualStyles();
+                            HardwareInfo hw; PageFileState pf; bool sample = args.Length > 1 && int.TryParse(args[1], out var n) && n >= 0 && n < Roaster.SampleNames.Length;
+                            if (sample) { var s = Roaster.Sample(int.Parse(args[1])); hw = s.hw; pf = s.pf; }
+                            else { hw = HardwareInfo.Detect(); pf = PageFileState.Read(hw.Problems); }
+                            Application.Run(new JokeForm(hw, pf, Advisor.Build(hw, pf)) { Preview = true, UseGivenHardware = sample });
+                            return 0;
+                        }
                     case "--plan":
                         {
                             // Read-only dry run: shows what "Download More RAM" would do, changes nothing.

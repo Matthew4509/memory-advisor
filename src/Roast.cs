@@ -219,7 +219,7 @@ namespace MemoryAdvisor
 
         // ---------- built-in sample PCs for the preview ----------
 
-        public static readonly string[] SampleNames = { "Sample: 2012 office PC", "Sample: RAM hoarder" };
+        public static readonly string[] SampleNames = { "Sample: 2012 office PC", "Sample: RAM hoarder", "Sample: hard drive PC", "Sample: hard drive plus SSD" };
 
         public static (HardwareInfo hw, PageFileState pf) Sample(int i)
         {
@@ -235,6 +235,24 @@ namespace MemoryAdvisor
                 hw.Disks.Add(d);
                 hw.Volumes.Add(new VolumeInfo { Letter = 'C', IsSystem = true, Free = 12 * GB, Total = 465 * GB, Disk = d });
                 pf.PhysTotal = 4 * GB; pf.CommitPeak = (long)(5.5 * GB);
+            }
+            else if (i == 2 || i == 3)
+            {
+                hw.PcModel = i == 2 ? "Sample family PC" : "Sample home office PC"; hw.BoardMaker = "Sample"; hw.BoardModel = "Home board";
+                hw.Cpu = "Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz"; hw.Cores = 4; hw.Threads = 4; hw.BiosYear = 2016; hw.UptimeHours = 30;
+                hw.Slots = 4; hw.BoardMax = 64 * GB;
+                for (int s = 1; s <= 2; s++)
+                    hw.Modules.Add(new MemModule { Slot = "DIMM" + s, Bytes = 4 * GB, Type = "DDR4", TypeVerified = true, RatedMTs = 2133, RunningMTs = 2133, FormFactorCode = 8, FormFactor = "DIMM (desktop)" });
+                var hdd = new DiskInfo { Number = 0, Name = "Sample 1TB hard drive", Kind = "Mechanical HDD", IsHdd = true, KindVerified = true, Bytes = 1000 * GB };
+                hdd.Letters.Add('C'); hw.Disks.Add(hdd);
+                hw.Volumes.Add(new VolumeInfo { Letter = 'C', IsSystem = true, Free = 400 * GB, Total = 931 * GB, Disk = hdd });
+                if (i == 3)
+                {
+                    var ssd = new DiskInfo { Number = 1, Name = "Sample 500GB SATA SSD", Kind = "SATA SSD", IsSsd = true, KindVerified = true, Bytes = 500 * GB };
+                    ssd.Letters.Add('D'); hw.Disks.Add(ssd);
+                    hw.Volumes.Add(new VolumeInfo { Letter = 'D', Free = 300 * GB, Total = 465 * GB, Disk = ssd });
+                }
+                pf.PhysTotal = 8 * GB; pf.CommitPeak = 7 * GB;
             }
             else
             {
