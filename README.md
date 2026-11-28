@@ -9,6 +9,34 @@ A real Windows tool that changes your page file and increases your virtual memor
 - **Roast my PC:** makes fun of old processors, old RAM, spinning drives and full disks. Every joke comes with the real fact and a fix.
 - **Real advice:** shows your RAM, slots, drives and virtual memory, whether you can upgrade, and what to buy. Shopping buttons follow your Windows country setting, and you can copy the search words into any shop.
 
+## Screenshots
+
+Screens from made-up sample PCs, taken in preview mode (nothing changed).
+
+**Home: one button to start**
+
+![Home screen with the Analyse button](docs/screenshots/home.png)
+
+**Analyse: checks your PC slot by slot**
+
+![Scan listing processor, slots, sticks and drives](docs/screenshots/analyse-scan.png)
+
+**The verdict, the "download", and the honest reveal**
+
+![Verdict: you can download up to 32 GB now](docs/screenshots/verdict.png)
+![Downloading RAM, gigabyte 1 of 4, with the drive's real speed](docs/screenshots/downloading.png)
+![Reveal: your new RAM is about 1,360 times slower](docs/screenshots/reveal.png)
+
+**Refusals: a spinning hard drive, and moving to the SSD instead**
+
+![Refused: C: is a mechanical hard drive](docs/screenshots/refused-hard-drive.png)
+![It goes on D: (SATA SSD), not on C: because it's a mechanical hard drive](docs/screenshots/moved-to-ssd.png)
+
+**Roast my PC**
+
+![Roast level Charcoal: DDR3, older than GTA V, spinning platter, full disk](docs/screenshots/roast.png)
+![Ram Altman wants to know your location](docs/screenshots/roast-ram-hoarder.png)
+
 ## Safeguards
 
 Going back to Windows' default is always allowed. Otherwise, Memory Advisor **refuses** to change your virtual memory when:

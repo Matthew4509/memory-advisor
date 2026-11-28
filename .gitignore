@@ -1,4 +1,4 @@
-# Build output: the exe goes on the Releases page, not in the code
+﻿# Build output: the exe goes on the Releases page, not in the code
 bin/
 obj/
 
@@ -14,3 +14,6 @@ plan-*.txt
 joke-plan.txt
 memory-report.txt
 *.png
+
+# Public screenshots for the README: sample PCs only, nothing from a real PC
+!docs/screenshots/*.png
